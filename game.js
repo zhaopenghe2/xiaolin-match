@@ -49,6 +49,8 @@
   const overlayMsg = document.getElementById("overlay-msg");
   const overlayBtn = document.getElementById("overlay-btn");
   const restartBtn = document.getElementById("restart-btn");
+  const musicBtn = document.getElementById("music-btn");
+  const bgmEl = document.getElementById("bgm");
   const loveNoteEl = document.getElementById("love-note");
   const petalsEl = document.getElementById("petals");
 
@@ -64,6 +66,43 @@
   let pointer = null;
   let ignoreClickUntil = 0;
   let audioCtx = null;
+  let musicOn = false;
+
+  if (bgmEl) {
+    bgmEl.volume = 0.38;
+  }
+
+  function updateMusicButton() {
+    if (!musicBtn) return;
+    musicBtn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+    musicBtn.textContent = musicOn ? "♪ 音乐开" : "♪ 音乐关";
+  }
+
+  async function startBgm() {
+    if (!bgmEl) return;
+    try {
+      bgmEl.muted = false;
+      await bgmEl.play();
+      musicOn = true;
+      updateMusicButton();
+    } catch (_) {
+      musicOn = false;
+      updateMusicButton();
+    }
+  }
+
+  function stopBgm() {
+    if (!bgmEl) return;
+    bgmEl.pause();
+    musicOn = false;
+    updateMusicButton();
+  }
+
+  async function toggleMusic() {
+    ensureAudio();
+    if (musicOn) stopBgm();
+    else await startBgm();
+  }
 
   function pick(list) {
     return list[Math.floor(Math.random() * list.length)];
@@ -717,6 +756,7 @@
 
   overlayBtn.addEventListener("click", () => {
     ensureAudio();
+    startBgm();
     const mode = overlayBtn.dataset.mode;
     if (mode === "next") nextLevel();
     else startLevel(true);
@@ -724,9 +764,15 @@
 
   restartBtn.addEventListener("click", () => {
     ensureAudio();
+    startBgm();
     level = 1;
     startLevel(true);
   });
 
+  musicBtn?.addEventListener("click", () => {
+    toggleMusic();
+  });
+
+  updateMusicButton();
   boot();
 })();

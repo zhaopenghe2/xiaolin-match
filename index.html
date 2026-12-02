@@ -60,10 +60,14 @@
 
     <footer class="foot">
       <p class="dedication">永远偏爱你 · 小琳</p>
-      <button type="button" class="btn btn-ghost" id="restart-btn">再来一次约会</button>
+      <div class="foot-actions">
+        <button type="button" class="btn btn-ghost" id="music-btn" aria-pressed="false">♪ 音乐开</button>
+        <button type="button" class="btn btn-ghost" id="restart-btn">再来一次约会</button>
+      </div>
     </footer>
   </main>
 
+  <audio id="bgm" src="bgm.mp3" loop preload="auto" playsinline></audio>
   <script src="game.js"></script>
 </body>
 </html>

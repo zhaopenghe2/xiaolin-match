@@ -39,3 +39,8 @@ git push -u origin main
 - 电脑：点击选中，再点相邻方块；也可拖动交换
 - 横/竖连成 3 个及以上即可消除
 - 在步数用完前达到目标分数即可过关
+- 开始游戏后会播放可爱 K-Pop 风 BGM，可点「音乐」开关
+
+## 音乐致谢
+
+BGM：*Pastel Street Step*（Otomusu，可免费商用）

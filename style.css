@@ -449,6 +449,19 @@ body {
   animation: rise-in 0.9s ease both;
 }
 
+.foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+#music-btn[aria-pressed="true"] {
+  background: rgba(255, 123, 138, 0.18);
+  border-color: rgba(255, 123, 138, 0.35);
+  color: var(--rose);
+}
+
 .dedication {
   margin: 0;
   font-family: var(--font-display);
