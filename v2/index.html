@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="description" content="写给小琳的开心消消乐 · 矢量图标版" />
+  <title>小琳の开心消消乐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app.20261202.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-c" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <p class="for-her">To 小琳 · 清晰图标版</p>
+      <h1 class="brand">开心消消乐</h1>
+      <p class="tagline">手机滑动 / 点击相邻方块，收集甜蜜</p>
+    </header>
+
+    <section class="hud" aria-label="游戏状态">
+      <div class="stat">
+        <span class="stat-label">约会</span>
+        <span class="stat-value" id="level">1</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">甜蜜</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">心意</span>
+        <span class="stat-value" id="target">500</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">心动</span>
+        <span class="stat-value" id="moves">20</span>
+      </div>
+    </section>
+
+    <p class="love-note" id="love-note">今天也想把最好的一关，留给你。</p>
+
+    <div class="board-wrap" id="board-wrap">
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+      <div class="combo-banner hidden" id="combo-banner" aria-hidden="true"></div>
+      <div class="board" id="board" role="grid" aria-label="小琳的消消乐棋盘"></div>
+      <div class="overlay" id="overlay">
+        <div class="overlay-card">
+          <p class="overlay-seal">给小琳的信</p>
+          <h2 id="overlay-title">小琳，晚上好</h2>
+          <p id="overlay-msg">这是一款只为你做的开心消消乐。滑动或点选相邻方块，把甜蜜收集满。</p>
+          <button type="button" class="btn" id="overlay-btn">开始我们的第一关</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <p class="dedication">永远偏爱你 · 小琳</p>
+      <div class="foot-actions">
+        <button type="button" class="btn btn-ghost" id="music-btn" aria-pressed="false">♪ 音乐开</button>
+        <button type="button" class="btn btn-ghost" id="restart-btn">再来一次约会</button>
+      </div>
+    </footer>
+  </main>
+
+  <audio id="bgm" src="bgm.20261202.mp3" loop preload="auto" playsinline></audio>
+  <script src="app.20261202.js"></script>
+</body>
+</html>
