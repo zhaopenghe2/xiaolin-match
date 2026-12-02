@@ -1,7 +1,21 @@
 (() => {
   const SIZE = 8;
   const TYPES = 6;
-  const ICONS = ["💗", "💕", "🌸", "🍓", "🎀", "⭐"];
+  const ICON_NAMES = ["红心", "双心", "小花", "草莓", "蝴蝶结", "星星"];
+  const ICON_SVGS = [
+    // heart
+    `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 40.5S8 30 8 18.8C8 12.8 12.6 9 17.8 9c3.1 0 5.7 1.5 6.2 4.1C24.5 10.5 27.1 9 30.2 9 35.4 9 40 12.8 40 18.8 40 30 24 40.5 24 40.5Z"/></svg>`,
+    // twin hearts
+    `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M16.5 34S7 27.2 7 19.8C7 15.6 10 13 13.4 13c2 0 3.7 1 4.1 2.7.4-1.7 2.1-2.7 4.1-2.7 3.4 0 6.4 2.6 6.4 6.8C28 27.2 16.5 34 16.5 34Z"/><path fill="#fff" opacity=".92" d="M31.5 37S22 30.2 22 22.8C22 18.6 25 16 28.4 16c2 0 3.7 1 4.1 2.7.4-1.7 2.1-2.7 4.1-2.7 3.4 0 6.4 2.6 6.4 6.8C43 30.2 31.5 37 31.5 37Z"/></svg>`,
+    // flower
+    `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="14" r="7" fill="#fff"/><circle cx="34" cy="20" r="7" fill="#fff"/><circle cx="31" cy="31" r="7" fill="#fff"/><circle cx="17" cy="31" r="7" fill="#fff"/><circle cx="14" cy="20" r="7" fill="#fff"/><circle cx="24" cy="24" r="5.2" fill="#ffe08a"/></svg>`,
+    // strawberry
+    `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 42c-9.2-1.6-14.5-8.4-14.5-16.4C9.5 16.8 15.8 12 24 12s14.5 4.8 14.5 13.6C38.5 33.6 33.2 40.4 24 42Z"/><path fill="#7ed9a0" d="M18 13c2.2-3 4.4-4.8 6-5.5 1.6.7 3.8 2.5 6 5.5-2.3-.6-4.3-.9-6-.9s-3.7.3-6 .9Z"/><circle cx="18.5" cy="24" r="1.4" fill="#ff7b8a"/><circle cx="24" cy="28.5" r="1.4" fill="#ff7b8a"/><circle cx="29.5" cy="23.5" r="1.4" fill="#ff7b8a"/><circle cx="21" cy="33" r="1.2" fill="#ff7b8a"/><circle cx="28" cy="32.5" r="1.2" fill="#ff7b8a"/></svg>`,
+    // bow
+    `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 20c-2.4 0-4.2 1.8-4.2 4.2S21.6 28.4 24 28.4s4.2-1.8 4.2-4.2S26.4 20 24 20Zm-5.2 1.6C14.2 17.2 8.8 15.4 7.2 18.2c-1.4 2.5 1.5 6.5 6.4 9.2l5.2-5.8Zm10.4 0 5.2 5.8c4.9-2.7 7.8-6.7 6.4-9.2-1.6-2.8-7-1-11.6 3.4ZM18.8 28.8l-5.1 5.6c4.8 2.8 9.2 3.3 10.3.8.8-1.7-.4-4.2-5.2-6.4Zm10.4 0c-4.8 2.2-6 4.7-5.2 6.4 1.1 2.5 5.5 2 10.3-.8l-5.1-5.6Z"/></svg>`,
+    // star
+    `<svg class="glyph" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 8.5l4.4 9.8 10.6 1.2-8 7.2 2.3 10.4L24 31.8l-9.3 5.3 2.3-10.4-8-7.2 10.6-1.2L24 8.5Z"/></svg>`,
+  ];
   const BASE_MOVES = 20;
   const BASE_TARGET = 500;
   const HER_NAME = "小琳";
@@ -300,10 +314,10 @@
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `tile type-${type}${extraClass ? ` ${extraClass}` : ""}`;
-    btn.textContent = ICONS[type];
+    btn.innerHTML = ICON_SVGS[type];
     btn.dataset.r = String(r);
     btn.dataset.c = String(c);
-    btn.setAttribute("aria-label", `第${r + 1}行第${c + 1}列 ${ICONS[type]}`);
+    btn.setAttribute("aria-label", `第${r + 1}行第${c + 1}列 ${ICON_NAMES[type]}`);
     btn.addEventListener("pointerdown", onPointerDown);
     btn.addEventListener("click", onTileClick);
     return btn;
@@ -525,7 +539,7 @@
         const el = cells[idx(r, c)];
         const type = grid[r][c];
         el.className = `tile type-${type}`;
-        el.textContent = ICONS[type];
+        el.innerHTML = ICON_SVGS[type];
         el.dataset.r = String(r);
         el.dataset.c = String(c);
         el.style.transform = "";
@@ -541,7 +555,7 @@
     for (const { r, c } of list) {
       const el = cells[idx(r, c)];
       el.classList.add("matched");
-      spawnSparks(r, c, ICONS[grid[r][c]]);
+      spawnSparks(r, c, "✦");
     }
 
     const base = list.length * 10 + Math.max(0, list.length - 3) * 20;
